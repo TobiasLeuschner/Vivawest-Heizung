@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    name: ZIP an Release anhängen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version im Manifest setzen
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          jq --arg v "$version" '.version = $v' custom_components/vivawest/manifest.json > m.json
+          mv m.json custom_components/vivawest/manifest.json
+      - name: ZIP bauen
+        run: zip -r vivawest.zip custom_components/vivawest -x '*/__pycache__/*'
+      - name: Hochladen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" vivawest.zip --clobber

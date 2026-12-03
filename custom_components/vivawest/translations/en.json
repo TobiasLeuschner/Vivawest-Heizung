@@ -1,0 +1,122 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vivawest customer portal",
+        "description": "Sign in with your Vivawest customer portal credentials.",
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        },
+        "data_description": {
+          "email": "Email address of your customer portal account.",
+          "password": "Password of your customer portal account."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Vivawest",
+        "description": "Signing in as {email} failed. Please enter the current password.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid email or password.",
+      "cannot_connect": "Unable to reach the Vivawest customer portal.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "reauth_successful": "Re-authentication was successful.",
+      "wrong_account": "These credentials belong to a different account."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "consumption": {
+        "name": "Monthly consumption",
+        "state_attributes": {
+          "jahr": {
+            "name": "Year"
+          },
+          "monat": {
+            "name": "Month"
+          },
+          "raum": {
+            "name": "Room"
+          },
+          "zaehlernummer": {
+            "name": "Meter number"
+          },
+          "bewertungsfaktor": {
+            "name": "Rating factor"
+          },
+          "geraetetyp": {
+            "name": "Device type"
+          }
+        }
+      },
+      "consumption_kwh": {
+        "name": "Monthly consumption kWh",
+        "state_attributes": {
+          "jahr": {
+            "name": "Year"
+          },
+          "monat": {
+            "name": "Month"
+          },
+          "raum": {
+            "name": "Room"
+          },
+          "zaehlernummer": {
+            "name": "Meter number"
+          },
+          "bewertungsfaktor": {
+            "name": "Rating factor"
+          },
+          "geraetetyp": {
+            "name": "Device type"
+          }
+        }
+      },
+      "deviation": {
+        "name": "Deviation from average",
+        "state_attributes": {
+          "jahr": {
+            "name": "Year"
+          },
+          "monat": {
+            "name": "Month"
+          }
+        }
+      },
+      "last_reading": {
+        "name": "Last reading"
+      },
+      "meter_reading": {
+        "name": "Meter reading",
+        "state_attributes": {
+          "jahr": {
+            "name": "Year"
+          },
+          "monat": {
+            "name": "Month"
+          },
+          "raum": {
+            "name": "Room"
+          },
+          "zaehlernummer": {
+            "name": "Meter number"
+          },
+          "bewertungsfaktor": {
+            "name": "Rating factor"
+          },
+          "geraetetyp": {
+            "name": "Device type"
+          }
+        }
+      }
+    }
+  }
+}

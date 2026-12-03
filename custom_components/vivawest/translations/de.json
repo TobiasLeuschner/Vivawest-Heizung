@@ -1,0 +1,122 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vivawest Kundenportal",
+        "description": "Melde dich mit deinen Zugangsdaten zum Vivawest-Kundenportal an.",
+        "data": {
+          "email": "E-Mail",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "email": "E-Mail-Adresse deines Kundenportal-Kontos.",
+          "password": "Passwort deines Kundenportal-Kontos."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Vivawest erneut anmelden",
+        "description": "Die Anmeldung als {email} ist fehlgeschlagen. Bitte gib das aktuelle Passwort ein.",
+        "data": {
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "E-Mail oder Passwort ungültig.",
+      "cannot_connect": "Das Vivawest-Kundenportal ist nicht erreichbar.",
+      "unknown": "Unerwarteter Fehler."
+    },
+    "abort": {
+      "already_configured": "Dieses Konto ist bereits eingerichtet.",
+      "reauth_successful": "Die erneute Anmeldung war erfolgreich.",
+      "wrong_account": "Diese Zugangsdaten gehören zu einem anderen Konto."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "consumption": {
+        "name": "Monatsverbrauch",
+        "state_attributes": {
+          "jahr": {
+            "name": "Jahr"
+          },
+          "monat": {
+            "name": "Monat"
+          },
+          "raum": {
+            "name": "Raum"
+          },
+          "zaehlernummer": {
+            "name": "Zählernummer"
+          },
+          "bewertungsfaktor": {
+            "name": "Bewertungsfaktor"
+          },
+          "geraetetyp": {
+            "name": "Gerätetyp"
+          }
+        }
+      },
+      "consumption_kwh": {
+        "name": "Monatsverbrauch kWh",
+        "state_attributes": {
+          "jahr": {
+            "name": "Jahr"
+          },
+          "monat": {
+            "name": "Monat"
+          },
+          "raum": {
+            "name": "Raum"
+          },
+          "zaehlernummer": {
+            "name": "Zählernummer"
+          },
+          "bewertungsfaktor": {
+            "name": "Bewertungsfaktor"
+          },
+          "geraetetyp": {
+            "name": "Gerätetyp"
+          }
+        }
+      },
+      "deviation": {
+        "name": "Abweichung zum Durchschnitt",
+        "state_attributes": {
+          "jahr": {
+            "name": "Jahr"
+          },
+          "monat": {
+            "name": "Monat"
+          }
+        }
+      },
+      "last_reading": {
+        "name": "Letzte Ablesung"
+      },
+      "meter_reading": {
+        "name": "Ablesewert",
+        "state_attributes": {
+          "jahr": {
+            "name": "Jahr"
+          },
+          "monat": {
+            "name": "Monat"
+          },
+          "raum": {
+            "name": "Raum"
+          },
+          "zaehlernummer": {
+            "name": "Zählernummer"
+          },
+          "bewertungsfaktor": {
+            "name": "Bewertungsfaktor"
+          },
+          "geraetetyp": {
+            "name": "Gerätetyp"
+          }
+        }
+      }
+    }
+  }
+}
