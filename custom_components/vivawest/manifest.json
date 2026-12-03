@@ -1,6 +1,9 @@
 {
   "domain": "vivawest",
   "name": "Vivawest Kundenportal",
+  "categories": [
+    "energy.meters_monitoring"
+  ],
   "codeowners": [
     "@TobiasLeuschner"
   ],
