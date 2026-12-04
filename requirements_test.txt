@@ -1,2 +1,1 @@
-pytest-homeassistant-custom-component==0.13.205
-pycares==4.4.0
+pytest-homeassistant-custom-component==0.13.375

@@ -1,6 +1,6 @@
 # Vivawest Kundenportal für Home Assistant
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home_Assistant-Marketplace-41BDF5.svg?logo=homeassistant&logoColor=white)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=TobiasLeuschner&repository=Vivawest-Heizung&category=integration)
 [![Validate](https://github.com/TobiasLeuschner/Vivawest-Heizung/actions/workflows/validate.yml/badge.svg)](https://github.com/TobiasLeuschner/Vivawest-Heizung/actions/workflows/validate.yml)
 
 Inoffizielle Integration, die die monatlichen Verbrauchswerte (Heizkostenverteiler,
@@ -10,13 +10,29 @@ unterjährige Verbrauchsinformation) aus dem
 > Kein offizielles Produkt der Vivawest. Die Integration nutzt die interne API
 > des Kundenportals und kann bei Änderungen am Portal ausfallen.
 
-## Installation über HACS
+## Installation über den Marketplace
 
-1. HACS → ⋮ → **Benutzerdefinierte Repositories**
-2. Repository `https://github.com/TobiasLeuschner/Vivawest-Heizung`, Typ **Integration**
-3. „Vivawest Kundenportal“ herunterladen und Home Assistant neu starten
-4. **Einstellungen → Geräte & Dienste → Integration hinzufügen → Vivawest**
-5. E-Mail und Passwort des Kundenportals eingeben
+[![Im Home Assistant Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=TobiasLeuschner&repository=Vivawest-Heizung&category=integration)
+
+1. Auf den Button klicken. Er öffnet das Repository direkt im Marketplace deiner
+   Home-Assistant-Instanz. Ohne Button: Marketplace → **Benutzerdefinierte Repositories**,
+   `https://github.com/TobiasLeuschner/Vivawest-Heizung` mit Typ **Integration** eintragen.
+2. „Vivawest Kundenportal“ herunterladen und Home Assistant neu starten.
+3. Integration einrichten:
+
+   [![Integration hinzufügen](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=vivawest)
+
+   oder **Einstellungen → Geräte & Dienste → Integration hinzufügen → Vivawest**.
+4. E-Mail und Passwort des Kundenportals eingeben.
+
+> **Ältere Home-Assistant-Version mit HACS?** Landest du mit dem Button oben nicht
+> in HACS, nimm diesen:
+>
+> [![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=TobiasLeuschner&repository=Vivawest-Heizung&category=integration)
+>
+> Oder von Hand: HACS → ⋮ → **Benutzerdefinierte Repositories**,
+> `https://github.com/TobiasLeuschner/Vivawest-Heizung` mit Typ **Integration**
+> eintragen. Danach geht es mit Schritt 2 weiter.
 
 Voraussetzung: Home Assistant 2024.11 oder neuer.
 

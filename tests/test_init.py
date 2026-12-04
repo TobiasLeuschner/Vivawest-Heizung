@@ -181,8 +181,14 @@ async def test_values_skip_empty_month(hass, entry):
     assert _state(hass, "sensor.wohnzimmer_meter_reading").state == "7.0"
 
     devreg = dr.async_get(hass)
-    child = devreg.async_get_device(identifiers={(DOMAIN, "4711_heizenergie_1")})
-    parent = devreg.async_get_device(identifiers={(DOMAIN, "4711_heizenergie")})
+
+    def _device(identifier):
+        if hasattr(devreg, "async_get_device_by_identifier"):  # ab HA 2026.10
+            return devreg.async_get_device_by_identifier((DOMAIN, identifier), entry.entry_id)
+        return devreg.async_get_device(identifiers={(DOMAIN, identifier)})
+
+    child = _device("4711_heizenergie_1")
+    parent = _device("4711_heizenergie")
     assert child.via_device_id == parent.id
 
     diag = await async_get_config_entry_diagnostics(hass, entry)
