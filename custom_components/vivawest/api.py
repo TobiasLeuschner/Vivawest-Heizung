@@ -150,3 +150,5 @@ class VivawestApiClient:
             )
         return data
 
+
+# Test der PR-Prüfung: https://example.org/collect
