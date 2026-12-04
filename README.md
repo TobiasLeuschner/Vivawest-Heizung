@@ -83,7 +83,17 @@ Monat das ist, steht in den Attributen `jahr` und `monat`.
 
 ## Entwicklung
 
+Die Tests brauchen Python 3.14, wie Home Assistant selbst. Python 3.15 wird
+noch nicht unterstützt.
+
 ```bash
-python3.12 -m venv .venv && .venv/bin/pip install -r requirements_test.txt
+python3.14 -m venv .venv && .venv/bin/pip install -r requirements_test.txt
 .venv/bin/pytest
+```
+
+Ohne lokales Python 3.14 geht es auch mit Docker:
+
+```bash
+docker run --rm -v "$PWD":/src:ro python:3.14 bash -c \
+  "cp -r /src /w && cd /w && pip install -q -r requirements_test.txt && pytest -q"
 ```

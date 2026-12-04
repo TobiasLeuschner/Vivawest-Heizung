@@ -1,0 +1,39 @@
+name: PR-Prüfung
+
+# Schreibt einen Kommentar mit Risiko-Hinweisen und Check-Status in jeden PR.
+#
+# Sicherheit: pull_request_target und workflow_run laufen mit Schreibrechten,
+# auch für PRs aus Forks. Deshalb wird hier ausschließlich der Stand von main
+# ausgecheckt und der PR nur über die API gelesen, nie ausgeführt.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+  workflow_run:
+    workflows: [Tests, Validate]
+    types: [completed]
+
+permissions:
+  contents: read
+  checks: read
+  pull-requests: write
+
+concurrency:
+  group: pr-check-${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
+
+jobs:
+  comment:
+    name: PR-Kommentar
+    if: github.event_name == 'pull_request_target' || github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const run = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/pr-check.js`);
+            await run({ github, context, core });
