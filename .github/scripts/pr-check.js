@@ -124,9 +124,6 @@ async function checkStatus(github, owner, repo, sha) {
 
 async function findPullRequests(github, context) {
   const { owner, repo } = context.repo;
-  if (context.eventName === "pull_request_target") {
-    return [context.payload.pull_request];
-  }
   // workflow_run: bei Forks ist pull_requests leer, daher über den Commit suchen
   const sha = context.payload.workflow_run.head_sha;
   const open = await github.paginate(github.rest.pulls.list, { owner, repo, state: "open", per_page: 100 });
